@@ -1,6 +1,7 @@
 run_tests:
   image: python:3.9-slim
-  before_script:    
+  before_script:
     - apt-get update && apt-get install make    
   script:
     - make test
+    - echo "Hi my name is Tanish Sharma and my Id is 21700307."

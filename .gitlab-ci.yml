@@ -1,6 +1,12 @@
+#Finally you need to add the 'test' and 'build' stages to make the sequence: test first and then build
+#Also, dont forget to print the below line in the pipeline log:
+#"Hi all, my name is $My_Name, my student id is $My_StudentID."
+# The variables My_Name and My_StudentID are your actual name and student id, respectively
+# make sure to include the screenshot of the above sentence (available in the pipeline log) in your assignment report 
+
 variables:
   IMAGE_NAME: 21700307/pythoon-demo-app
-  IMAGE_TAG: latest
+  IMAGE_TAG: $CI_COMMIT_SHORT_SHA
 
 run_tests:
   image: python:3.9-slim
@@ -8,6 +14,8 @@ run_tests:
     - apt-get update && apt-get install make
   script:
     - make test
+    - echo "Hi all, my name is Tanish Sharma, my student id is 21700307"
+
 
 build_image:
   image: docker:28.3.3

@@ -14,5 +14,5 @@ build_image:
   before_script:
     - docker login -u 21700307 -p Ashu@998644
   script:
-    - docker build -t 21700307:ImageTag .
-    - docker push 21700307:ImageTag
+    - docker build -t 21700307/pythoon-demo-app:latest .
+    - docker push 21700307/pythoon-demo-app:latest
